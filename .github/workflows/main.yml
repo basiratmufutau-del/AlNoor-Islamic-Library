@@ -1,11 +1,14 @@
 name: Build AL-NOOR Android APK
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
@@ -19,16 +22,12 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt update
-          sudo apt install -y git zip unzip openjdk-17-jdk
-          sudo apt install -y autoconf libtool pkg-config
-          sudo apt install -y zlib1g-dev libncurses5-dev
-          sudo apt install -y libncursesw5-dev libtinfo5
-          sudo apt install -y cmake libffi-dev libssl-dev
+          sudo apt install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
 
       - name: Install Buildozer
         run: |
           pip install --upgrade pip
-          pip install buildozer cython==0.29.33
+          pip install buildozer cython==0.29.36 virtualenv setuptools
 
       - name: Build APK
         run: |
@@ -39,4 +38,5 @@ jobs:
         with:
           name: AlNoor-APK
           path: bin/*.apk
+          
           
